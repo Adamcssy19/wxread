@@ -30,6 +30,11 @@ DAILY_TARGET_MINUTES = max(0, _env_int('DAILY_TARGET_MINUTES', 0))
 PIN_BOOK = (os.getenv('PIN_BOOK') or '0').strip().lower() in ('1', 'true', 'yes', 'on')
 # 需要推送时可选，可选pushplus、wxpusher、telegram
 PUSH_METHOD = "" or os.getenv('PUSH_METHOD')
+# 矩阵账号标识：main->主号，num2->小号
+ACCOUNT_LABEL = {
+    'main': '主号',
+    'num2': '小号',
+}.get((os.getenv('ACCOUNT') or '').strip(), (os.getenv('ACCOUNT') or '未指定账号').strip())
 # pushplus推送时需填
 PUSHPLUS_TOKEN = "" or os.getenv("PUSHPLUS_TOKEN")
 # telegram推送时需填

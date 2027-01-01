@@ -157,8 +157,10 @@ def main():
             )
             if planned_rounds == 0:
                 message = (
+                    f"微信读书自动阅读跳过\n"
+                    f"账号：{ACCOUNT_LABEL}\n"
                     f"今日阅读时长 {format_duration(today_seconds)} 已达到目标 "
-                    f"{format_duration(target_seconds)}，跳过本次自动阅读。"
+                    f"{format_duration(target_seconds)}，无需继续。"
                 )
                 logging.info(message)
                 if PUSH_METHOD not in (None, ''):
@@ -322,14 +324,19 @@ def main():
     if target_seconds > 0 and WEREAD_API_KEY and final_today is not None:
         added_seconds = max(0, final_today - (today_seconds or 0))
         message = (
-            f"微信读书自动阅读完成。\n"
-            f"本次阅读 {done_rounds} 次，补充约 {format_duration(added_seconds)}。\n"
+            f"微信读书自动阅读完成\n"
+            f"账号：{ACCOUNT_LABEL}\n"
+            f"本次阅读 {done_rounds} 次，补充约 {format_duration(added_seconds)}\n"
             f"今日累计 {format_duration(final_today)} / 目标 {format_duration(target_seconds)}。"
         )
         if final_today < target_seconds:
             message += "\n今日仍未达标，可再次运行继续补足。"
     else:
-        message = f"微信读书自动阅读完成。\n阅读时长：{done_rounds * 0.5:.1f} 分钟。"
+        message = (
+            f"微信读书自动阅读完成\n"
+            f"账号：{ACCOUNT_LABEL}\n"
+            f"本次阅读 {done_rounds} 次，约 {done_rounds * 0.5:.1f} 分钟。"
+        )
 
     if PUSH_METHOD not in (None, ''):
         logging.info("开始推送...")

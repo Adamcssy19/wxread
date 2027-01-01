@@ -51,6 +51,7 @@ jobs:
 
     - name: Run deployment script
       env:
+        ACCOUNT: ${{ matrix.account }}
         WXREAD_CURL_BASH: ${{ secrets[matrix.secret] }}
         PUSH_METHOD: ${{ secrets.PUSH_METHOD }}
         PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}

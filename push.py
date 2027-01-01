@@ -4,12 +4,14 @@ import os
 import random
 import smtplib
 import time
+from datetime import datetime, timezone, timedelta
 from email.header import Header
 from email.mime.text import MIMEText
 
 import requests
 
 from config import (
+    ACCOUNT_LABEL,
     PUSHPLUS_TOKEN,
     SERVERCHAN_SPT,
     SMTP_EMAIL,
@@ -122,10 +124,17 @@ class PushNotification:
         if not (SMTP_SERVER and SMTP_EMAIL and SMTP_PASSWORD):
             logger.warning("SMTP 未配置，跳过邮件推送。")
             return False
-        title = f"微信阅读-{'成功' if is_success else '失败'}"
-        msg = MIMEText(content, "plain", "utf-8")
+        title = f"wxread {ACCOUNT_LABEL} {'✅ 成功' if is_success else '❌ 失败'}"
+        now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
+        body = (
+            f"{content}\n"
+            f"时间：{now} (北京时间)"
+        )
+        if not is_success:
+            body += "\n建议：登录可能已过期，重新抓包更新 WXREAD_CURL_BASH secret。"
+        msg = MIMEText(body, "plain", "utf-8")
         msg["Subject"] = Header(title, "utf-8")
-        msg["From"] = f"{SMTP_NAME} <{SMTP_EMAIL}>"
+        msg["From"] = f"wxread <{SMTP_EMAIL}>"
         msg["To"] = SMTP_EMAIL
         try:
             if SMTP_SSL:
