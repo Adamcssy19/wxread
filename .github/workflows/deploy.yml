@@ -20,6 +20,14 @@ jobs:
   deploy:
     runs-on: ubuntu-22.04
     environment: AutoRead  # 指定环境
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - account: main    # 主账号
+            secret: WXREAD_CURL_BASH
+          - account: num2    # 小号
+            secret: WXREAD_CURL_BASH2
 
     steps:
 
@@ -43,7 +51,7 @@ jobs:
 
     - name: Run deployment script
       env:
-        WXREAD_CURL_BASH: ${{ secrets.WXREAD_CURL_BASH }}
+        WXREAD_CURL_BASH: ${{ secrets[matrix.secret] }}
         PUSH_METHOD: ${{ secrets.PUSH_METHOD }}
         PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
         WXPUSHER_SPT: ${{ secrets.WXPUSHER_SPT }}
